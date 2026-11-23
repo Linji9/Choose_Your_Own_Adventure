@@ -607,6 +607,7 @@ div.charImg.reveal.color {
 #fakeLink {
     text-decoration: underline;
     color: blue;
+    display: block;
 }
 
 #realLink {
