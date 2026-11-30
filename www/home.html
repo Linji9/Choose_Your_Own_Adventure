@@ -14,7 +14,7 @@
             <div class = "pop_up" id = "pop_up_box">
                 Would you like to resume progress? Progress will be deleted otherwise.
                 <div class="yes_button"><a onclick="resumeProgress()"><img src="static/img/yes.png"/></a></div>
-                <div class="no_button"><a href="choose_char.html"><img src="static/img/no.png"/></a></div>
+                <div class="no_button"><a onclick="clearProgress()"><img src="static/img/no.png"/></a></div>
             </div>
         </div>  
 
@@ -30,6 +30,10 @@
                 const character = localStorage.getItem("character");
                 const progress = localStorage.getItem("lastScene");
                 window.location.href = '/scene/' + character + "/" + progress;
+            }
+            function clearProgress(){
+                localStorage.clear();
+                window.location.href = "choose_char.html"
             }
         </script>
     </body>
