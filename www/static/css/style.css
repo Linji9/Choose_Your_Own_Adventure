@@ -219,15 +219,21 @@ p {
 .pop_up{
     display: none;
 }
-.pop_up.reveal {
+.pop_up.reveal{
     width: 75%;
     height: 25%;
     background-color: rgb(244, 221, 221);
     border: 2px solid rgb(95, 42, 42);
     padding: 20px;
+    margin: 40px;
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
+    align-items: center;
 }
+.pop_up div{
+    padding: 5px;
+}
+
 
 .Background {
     background-image: url(../img/TNEA_Background.jpeg);

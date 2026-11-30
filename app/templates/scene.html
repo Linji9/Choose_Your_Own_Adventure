@@ -18,9 +18,8 @@
     {% for key, value in scene_data['choices'].items() %}
 
         <!-- creating a button for each choice that will lead to the next scene when clicked -->
-        <div class = "choiceButton">
-            <!-- this onclick isnt working -->
-            <a class = "choiceButtonText" onclick = "updateLocalStorage({{ key }})" href = "/scene/{{char}}/{{value}}"> {{ key }} </a>
+        <div class = "choiceButton" onclick='updateLocalStorage({{ value | tojson }})'>
+            <a class = "choiceButtonText" href = "/scene/{{char}}/{{value}}"> {{ key }} </a>
         </div>
 
     {% endfor %}
@@ -30,7 +29,7 @@
 <!-- developed from w3 schools https://www.w3schools.com/howto/howto_js_typewriter.asp -->
 <script>
     var i = 0;
-    var speed = 105;
+    var speed = 55;
     const txt = {{ scene_data['description'] | tojson }};
 
     function typeWriter() {
@@ -44,6 +43,8 @@
 
     // add last scene to local storage
     function updateLocalStorage(scene) {
+        console.log("Function called!");
+        console.log("Scene received:", scene);
         localStorage.setItem("lastScene", scene);
     }
 
