@@ -269,7 +269,7 @@ p {
 
     background-image: url(../img/choiceButton.png);
     background-repeat: no-repeat;
-    background-size: 100% 100%;
+    background-size: fixed;
     box-sizing: border-box;
 
     margin: 40px;
@@ -328,7 +328,7 @@ p {
     background-repeat: no-repeat;
     background-position: -210px top;
     background-size: cover;
-    background-attachment: scroll;
+    background-attachment: fixed;
     height: 100vh;
     width: 100vw;
     }
@@ -336,8 +336,9 @@ p {
     .homePage {
     display: flex;
     align-items: center;
-    flec-direction: column;
-    justify-content: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    position: fixed;
     width: 100%;
     }
 
@@ -354,6 +355,7 @@ p {
     display:block;
     transform: translate(0, 50px);
     }
+
     .home_image_text img {
     width: 100%;
     height: auto;
@@ -364,6 +366,7 @@ p {
     display: block;
     transform: translate(0, 50px);
     }
+    
     .start_button img {
     width: 100%;
     height: auto;
@@ -374,19 +377,63 @@ p {
     display: block;
     transform: translate(0, 50px);
     }
+
     .menu_button img {
     width: 100%;
     height: auto;
     }
 
     .pop_up.reveal{
+    width: 100%;
     padding: 0px;
     margin: 0px;
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
-}
+    transform: translate(0px, 90px);
+    }
+
+    .pop_up_text {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-image: url(../img/choiceButton.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-sizing: border-box;
+
+    margin: 0px;
+    padding: 24px 48px;
+    font-family: "Garamond", serif;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 1.15em;
+    width: 300px;
+    height: auto;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    }
+
+    .yes_button img{
+    width: 100px;
+    padding-right: 10px;
+    padding-top: 10px;
+    height: auto;
+    display: flex;
+    }
+
+    .no_button img{
+    width: 100px;
+    padding-left: 10px;
+    padding-top: 10px;
+    height: auto;
+    display: flex;
+    }
 }
 
 /* MARK: ChooseChar */
