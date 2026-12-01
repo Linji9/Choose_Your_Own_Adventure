@@ -43,10 +43,10 @@
         
         <div class="buttons">
             <ul class="noCastle">
-                <li class = "char"><img class = "charButton" src = "static/img/CharButs/PrinBut.png" alt = "Choose Princess" onclick = "showImage('princess'); playAudio('princess')"/> </li>
-                <li class = "char"><img class = "charButton" src = "static/img/CharButs/KenBut.png" alt = "Choose Ken" onclick = "showImage('ken'); playAudio('ken')"/> </li>
-                <li class = "char"><img class = "charButton" src = "static/img/CharButs/DragBut.png" alt = "Choose Dragon" onclick = "showImage('dragon'); playAudio('dragon')"/> </li>
-                <li class = "char"><img class = "charButton" src = "static/img/CharButs/JestBut.png" alt = "Choose Jester" onclick = "showImage('jester'); playAudio('jester')"/> </li>
+                <li class = "char"><img class = "charButton" src = "static/img/CharButs/PrinBut.png" alt = "Choose Princess" onclick = "showImage('princess'); playAudio('princess'); initializeLocalStorage('princess')"/> </li>
+                <li class = "char"><img class = "charButton" src = "static/img/CharButs/KenBut.png" alt = "Choose Ken" onclick = "showImage('ken'); playAudio('ken'); initializeLocalStorage('ken')"/> </li>
+                <li class = "char"><img class = "charButton" src = "static/img/CharButs/DragBut.png" alt = "Choose Dragon" onclick = "showImage('dragon'); playAudio('dragon'); initializeLocalStorage('dragon')"/> </li>
+                <li class = "char"><img class = "charButton" src = "static/img/CharButs/JestBut.png" alt = "Choose Jester" onclick = "showImage('jester'); playAudio('jester'); initializeLocalStorage('jester')"/> </li>
             </ul>
 
         <div class = "charImg reveal" id = "default">
@@ -69,7 +69,7 @@
                 so you find some adventure by defying your parents’ orders and venturing beyond the castle walls.
             </p>
             
-            <div class = "departBut" onclick = "initializeLocalStorage('princess')">
+            <div class = "departBut">
                 <a href = "/scene/princess/1"><img src = "static/img/DepartSigns/princess_depart.png"/></a>
             </div>
             </div>
@@ -91,7 +91,7 @@
                     grounds on your trusty steed. You’ll be facing some challenging opponents through your journey.
                 </p>
 
-                <div class = "departBut" onclick = "initializeLocalStorage('paladin')">
+                <div class = "departBut">
                     <a href = "/scene/paladin/1"><img src = "static/img/DepartSigns/ken_depart.png"/></a>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                 living your life in dragon bliss.
             </p>
            
-            <div class = "departBut" onclick = "initializeLocalStorage('dragon')">
+            <div class = "departBut">
                 <a href = "/scene/dragon/1"><img src = "static/img/DepartSigns/dragon_depart.png"/></a>
             </div>
             </div>
@@ -131,7 +131,7 @@
                 Bring laughter and mischief to the royal court with clever wit. As The Jester, you must use your playful 
                 tricks to navigate the sticky situations that all jesters face.
             </p>
-            <div class = "departBut" onclick = "initializeLocalStorage('jester')">
+            <div class = "departBut">
                 <a href = "/scene/jester/1"><img src = "static/img/DepartSigns/jester_depart.png"/></a>
             </div>
             </div> 
@@ -192,7 +192,7 @@
                 localStorage.setItem("character", char);
             }
 
-            function AudioControl(id){
+            function AudioControl(){
                 const iconImg = document.getElementById("audioImg");
                 //if the iconImg is unmuted
                 if (iconImg.classList[0] == "unmuted"){
@@ -217,6 +217,8 @@
                     //unmute audio
                     const allAudios = document.querySelectorAll('audio');
                     //making sure audio is unmuted, grabbing from local storage
+                    const char = localStorage.getItem("character")
+                    
                 }
             }
         
