@@ -26,12 +26,17 @@
 
     <!-- developed from w3 schools https://www.w3schools.com/howto/howto_js_typewriter.asp -->
     <script>
+        if (localStorage.getItem("typeSpeed") == "slow"){
+            var speed = 85;
+        } else if (localStorage.getItem("typeSpeed") == "fast"){
+            var speed = 25;
+        } else {
+            var speed = 55;
+        }
         var i = 0;
-        var speed = 105;
-        const txt = {{ scene_data['title'] | tojson }};
+        const txt = {{ scene_data['description'] | tojson }};
 
         function typeWriter() {
-            // add more pause after punctuation?
             if (i < txt.length) {
                 document.getElementById("typed").innerHTML += txt.charAt(i);
                 i++;
@@ -39,13 +44,19 @@
             }
         }
 
-        // when story is finished, clear progress
-        function clearLocalStorage() {
-            localStorage.clear();
+        // if typewriter is selected off, still need to fill in description
+        if (localStorage.getItem("typeSpeed") == "off"){
+            document.getElementById("typed").innerHTML = txt;
+        } else {
+            typeWriter();
         }
 
-        typeWriter();
-        clearLocalStorage();
+        // when story is finished, clear progress
+        function clearProgress() {
+            localStorage.removeItem("character");
+            localStorage.removeItem("lastScene");
+        }
+        clearProgress();
 
     </script>
 

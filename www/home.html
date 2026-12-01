@@ -23,9 +23,12 @@
         </div>
         
         <script>
-            // for home page
+            // checks if there is progress, alerts user if so
             function checkProgress(){
-                if (localStorage.length > 0){
+                //to test
+                localStorage.removeItem("typeSpeed");
+                // is there a lastScene saved (that is not null) 
+                if (localStorage.getItem("lastScene") && localStorage.getItem("character")){
                     const box = document.getElementById("pop_up_box");
                     box.classList.add('reveal');
                 }
@@ -33,13 +36,16 @@
                     window.location.href = "choose_char.html"
                 }
             }
+            // navigates to last saved position
             function resumeProgress(){
                 const character = localStorage.getItem("character");
                 const progress = localStorage.getItem("lastScene");
                 window.location.href = '/scene/' + character + "/" + progress;
             }
+            // navigates to choose char, deletes progress to be later replaced
             function clearProgress(){
-                localStorage.clear();
+                localStorage.removeItem("character");
+                localStorage.removeItem("lastScene");
                 window.location.href = "choose_char.html"
             }
         </script>
