@@ -26,7 +26,9 @@
                         <!-- developed using w3schools https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_dropdown -->
                         <button onclick="dropSettings()" class="SettingsBtn"> </button>
                         <div id="settingsDropdown" class="DropdownContent">
-                            <a href=home.html>Test</a>
+                            <button id = "audioBtn" type = "button">
+                                <img id = "audioImg" class = "unmuted" src = "static/img/AudioBtns/unmute.png" onclick = "AudioControl()"/>
+                            </button>
                         </div>
                         <button onclick="dropMenu()" class="DropdownBtn"> </button>
                         <div id="navDropdown" class="DropdownContent">
@@ -188,6 +190,35 @@
             // for choose char; add character choice to local storage
             function initializeLocalStorage(char) {
                 localStorage.setItem("character", char);
+            }
+
+            function AudioControl(){
+                const iconImg = document.getElementById("audioImg");
+                //if the iconImg is unmuted
+                if (iconImg.classList[0] == "unmuted"){
+                    //Change the class to be muted
+                    iconImg.classList.replace ("unmuted", "muted");
+                    //change the icon to be muted
+                    iconImg.src = "static/img/AudioBtns/mute.png";
+                    //mute the audio
+                    const allAudios = document.querySelectorAll('audio');
+                    //making sure audio is muted
+                    for (const audio of allAudios){
+                        audio.muted = true;
+                    }
+                }
+                
+                //otherwise button is already muted -> unmute
+                else{
+                    //change class to be unmuted
+                    iconImg.classList.replace("muted", "unmuted")
+                    //change id to be unmuted
+                    iconImg.src = "static/img/AudioBtns/unmute.png"
+                    //unmute audio
+                   
+                }
+                }
+                
             }
 
         </script>
