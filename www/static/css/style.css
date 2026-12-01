@@ -333,11 +333,20 @@ p {
     width: 100vw;
     }
 
+    .homePage {
+    display: flex;
+    align-items: center;
+    flec-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    }
+
     .image_stack {
     display: flex;
     flex-direction: column;
     align-items: center;
     row-gap: 25px;
+    width: 100%;
     }
 
     .home_image_text {
@@ -369,6 +378,15 @@ p {
     width: 100%;
     height: auto;
     }
+
+    .pop_up.reveal{
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
 }
 
 /* MARK: ChooseChar */
