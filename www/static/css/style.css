@@ -269,7 +269,7 @@ p {
 
     background-image: url(../img/choiceButton.png);
     background-repeat: no-repeat;
-    background-size: fixed;
+    background-size: 100% 100%;
     box-sizing: border-box;
 
     margin: 40px;
