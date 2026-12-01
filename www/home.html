@@ -25,8 +25,10 @@
         <script>
             // checks if there is progress, alerts user if so
             function checkProgress(){
+                //to test
+                localStorage.removeItem("typeSpeed");
                 // is there a lastScene saved (that is not null) 
-                if (localStorage.getItem("lastScene")){
+                if (localStorage.getItem("lastScene") && localStorage.getItem("character")){
                     const box = document.getElementById("pop_up_box");
                     box.classList.add('reveal');
                 }
