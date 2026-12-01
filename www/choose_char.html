@@ -24,6 +24,10 @@
                 <div class="HeaderNav">
                     <div class="HeaderText">
                         <!-- developed using w3schools https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_dropdown -->
+                        <button onclick="dropSettings()" class="SettingsBtn"> </button>
+                        <div id="settingsDropdown" class="DropdownContent">
+                            <a href=home.html>Test</a>
+                        </div>
                         <button onclick="dropMenu()" class="DropdownBtn"> </button>
                         <div id="navDropdown" class="DropdownContent">
                             <a href=home.html>Home</a>
@@ -171,6 +175,10 @@
             // from w3schools https://www.w3schools.com/howto/howto_js_dropdown.asp
             function dropMenu() {
                 document.getElementById("navDropdown").classList.toggle("show");
+            }
+
+            function dropSettings() {
+                document.getElementById("settingsDropdown").classList.toggle("show");
             }
 
             function changeJesterColor(){

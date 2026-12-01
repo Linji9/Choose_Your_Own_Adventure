@@ -7,23 +7,30 @@
         <link rel="icon" type="image/x-icon" href="/static/img/favicon.png">
     </head>
     <body class="Background">
-        <div class="image_stack">
-            <div class="home_image_text"><img src="static/img/Home_Text.png"/></div>
-            <div class="start_button"><a onclick="checkProgress()"><img src="static/img/home_play_button.png"/></a></div>
-            <div class="menu_button"><a href="about.html"><img src="static/img/home_about_button.png"/></a></div>
-            <div class = "pop_up" id = "pop_up_box">
-                Would you like to resume progress? Progress will be deleted otherwise.
-                <div class="yes_button"><a onclick="resumeProgress()"><img src="static/img/yes.png"/></a></div>
-                <div class="no_button"><a onclick="clearProgress()"><img src="static/img/no.png"/></a></div>
+        <div class="homePage">
+            <div class="image_stack">
+                <div class="home_image_text"><img src="static/img/Home_Text.png"/></div>
+                <div class="start_button"><a onclick="checkProgress()"><img src="static/img/home_play_button.png"/></a></div>
+                <div class="menu_button"><a href="about.html"><img src="static/img/home_about_button.png"/></a></div>
             </div>
-        </div>  
-
+            <div class = "pop_up" id = "pop_up_box">
+                <p class = "pop_up_text">Would you like to resume progress? Progress will be deleted otherwise.</p>
+                <div class = "pop_up_buttons">
+                    <div class="yes_button"><a onclick="resumeProgress()"><img src="static/img/yes.png"/></a></div>
+                    <div class="no_button"><a onclick="clearProgress()"><img src="static/img/no.png"/></a></div>
+                </div>
+            </div>
+        </div>
+        
         <script>
             // for home page
             function checkProgress(){
                 if (localStorage.length > 0){
                     const box = document.getElementById("pop_up_box");
                     box.classList.add('reveal');
+                }
+                else {
+                    window.location.href = "choose_char.html"
                 }
             }
             function resumeProgress(){

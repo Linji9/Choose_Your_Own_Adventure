@@ -91,7 +91,7 @@ p {
 .DropdownBtn {
   padding: 16px;
   border: none;
-  background-color:rgb(244, 221, 221);
+  background-color:transparent;
   font-family: "Garamond", serif;
   font-size: 1.5rem;
   color:black;
@@ -102,8 +102,29 @@ p {
   height: 65px;
 }
 
-.DropdownBtn:hover, .DropdownBtn:focus {
-  background-color: rgb(95, 42, 42);
+.DropdownBtn:hover, .DropdownBtn:focus-visible {
+  width: 75px;
+  height: 75px;
+}
+
+.SettingsBtn {
+  padding: 16px;
+  border: none;
+  background-color:transparent;
+  font-family: "Garamond", serif;
+  font-size: 1.5rem;
+  color:black;
+  background-image: url(../img/settings.png);
+  background-position: center top;
+  background-size: cover;
+  width: 65px;
+  height: 65px;
+  margin-right: 20px;
+}
+
+.SettingsBtn:hover, .SettingsBtn:focus-visible {
+  width: 75px;
+  height: 75px;
 }
 
 .DropdownContent {
@@ -178,19 +199,29 @@ p {
     text-decoration: underline;
 }
 
+/* MARK: HomePage */
+
+.homePage {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
 .image_stack {
     display: flex;
     flex-direction: column;
     align-items: center;
     row-gap: 25px;
+    width: 60%;
+    padding-top: 40px;
 }
 
-/* MARK: HomePage */
 .home_image_text {
     width: 400px;
     height: auto;
     display:block;
-    transform: translate(-150px, 50px)
+    /* transform: translate(-150px, 50px) */
 }
 .home_image_text img {
     width: 100%;
@@ -200,7 +231,7 @@ p {
 .start_button {
     width: 150px;
     display: block;
-    transform: translate(-150px, 50px)
+    /* transform: translate(-150px, 50px) */
 }
 .start_button img {
     width: 100%;
@@ -210,7 +241,7 @@ p {
 .menu_button {
     width: 115px;
     display: block;
-    transform: translate(-150px, 50px)
+    /* transform: translate(-150px, 50px) */
 }
 .menu_button img {
     width: 100%;
@@ -220,20 +251,65 @@ p {
     display: none;
 }
 .pop_up.reveal{
-    width: 75%;
-    height: 25%;
-    background-color: rgb(244, 221, 221);
-    border: 2px solid rgb(95, 42, 42);
-    padding: 20px;
-    margin: 40px;
+    width: 30%;
+    padding: 0px;
+    margin: 0px;
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    transform: translate(-50px, 75px);
 }
+
+.pop_up_text {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-image: url(../img/choiceButton.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-sizing: border-box;
+
+    margin: 40px;
+    padding: 24px 48px;
+    font-family: "Garamond", serif;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 1.5em;
+    width: 500px;
+    height: auto;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
 .pop_up div{
     padding: 5px;
 }
 
+.yes_button img{
+    width: 125px;
+    padding-right: 10px;
+    height: auto;
+    display: flex;
+}
+
+.no_button img{
+    width: 125px;
+    padding-left: 10px;
+    height: auto;
+    display: flex;
+}
+
+.pop_up_buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
 
 .Background {
     background-image: url(../img/TNEA_Background.jpeg);
