@@ -192,7 +192,7 @@
                 localStorage.setItem("character", char);
             }
 
-            function AudioControl(){
+            function AudioControl(id){
                 const iconImg = document.getElementById("audioImg");
                 //if the iconImg is unmuted
                 if (iconImg.classList[0] == "unmuted"){
@@ -215,12 +215,11 @@
                     //change id to be unmuted
                     iconImg.src = "static/img/AudioBtns/unmute.png"
                     //unmute audio
-                   
+                    const allAudios = document.querySelectorAll('audio');
+                    //making sure audio is unmuted, grabbing from local storage
                 }
-                }
-                
             }
-
+        
         </script>
     </body>
 </html>
