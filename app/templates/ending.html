@@ -41,7 +41,8 @@
 
         // when story is finished, clear progress
         function clearLocalStorage() {
-            localStorage.clear();
+            localStorage.removeItem("character");
+            localStorage.removeItem("lastScene");
         }
 
         typeWriter();
