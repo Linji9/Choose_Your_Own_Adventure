@@ -107,6 +107,7 @@ p {
   height: 75px;
 }
 
+/* MARK: Settings */
 .SettingsBtn {
   padding: 16px;
   border: none;
@@ -125,6 +126,11 @@ p {
 .SettingsBtn:hover, .SettingsBtn:focus-visible {
   width: 75px;
   height: 75px;
+}
+
+#settingsDropdown img{
+    width: auto;
+    height: 50px;
 }
 
 .DropdownContent {

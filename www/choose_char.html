@@ -194,31 +194,36 @@
 
             function AudioControl(){
                 const iconImg = document.getElementById("audioImg");
+                const allAudios = document.querySelectorAll('audio');
                 //if the iconImg is unmuted
-                if (iconImg.classList[0] == "unmuted"){
+                if (iconImg.classList.contains("unmuted")){
                     //Change the class to be muted
                     iconImg.classList.replace ("unmuted", "muted");
                     //change the icon to be muted
                     iconImg.src = "static/img/AudioBtns/mute.png";
-                    //mute the audio
-                    const allAudios = document.querySelectorAll('audio');
                     //making sure audio is muted
                     for (const audio of allAudios){
                         audio.muted = true;
+                        audio.classList.remove('play')
                     }
                 }
-                
+
                 //otherwise button is already muted -> unmute
                 else{
                     //change class to be unmuted
                     iconImg.classList.replace("muted", "unmuted")
-                    //change id to be unmuted
+                    //change icon to be unmuted
                     iconImg.src = "static/img/AudioBtns/unmute.png"
-                    //unmute audio
-                    const allAudios = document.querySelectorAll('audio');
-                    //making sure audio is unmuted, grabbing from local storage
-                    const char = localStorage.getItem("character")
                     
+                    //play only the current character's audio
+                    const charName = localStorage.getItem("character");
+
+                    const char = document.getElementById(charName);
+                    
+                    const charAudio = char.querySelector('audio');
+                   charAudio.muted = false;
+                   charAudio.classList.add('play')
+                   charAudio.play();
                 }
             }
         
