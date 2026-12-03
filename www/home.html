@@ -25,14 +25,16 @@
         <script>
             // checks if there is progress, alerts user if so
             function checkProgress(){
-                //to test
-                localStorage.removeItem("typeSpeed");
-                // is there a lastScene saved (that is not null) 
+                // the character and scene get saved separately
+                // so its possible for only one to be there 
                 if (localStorage.getItem("lastScene") && localStorage.getItem("character")){
                     const box = document.getElementById("pop_up_box");
                     box.classList.add('reveal');
                 }
                 else {
+                    // if only one saved, delete both
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("lastScene");
                     window.location.href = "choose_char.html"
                 }
             }
