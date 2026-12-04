@@ -121,6 +121,7 @@ p {
   width: 65px;
   height: 65px;
   margin-right: 20px;
+  display: flex;
 }
 
 .SettingsBtn:hover, .SettingsBtn:focus-visible {
@@ -130,7 +131,8 @@ p {
 
 #settingsDropdown img{
     width: auto;
-    height: 50px;
+    height: 25px;
+    align-self: center;
 }
 
 .DropdownContent {

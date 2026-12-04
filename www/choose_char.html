@@ -26,19 +26,14 @@
                         <!-- developed using w3schools https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_dropdown -->
                         <button onclick="dropSettings()" class="SettingsBtn"> </button>
                         <div id="settingsDropdown" class="DropdownContent">
-                            <!-- could we un nest this, like do we need the btn? -->
-                            <button id = "audioBtn" type = "button">
-                                <img id = "audioImg" class = "unmuted" src = "static/img/AudioBtns/unmute.png" onclick = "AudioControl()"/>
-                            </button>
-                            <div>Typing Speed
+                            <a onclick = "AudioControl()">Audio<img id = "audioImg" class = "unmuted" src = "static/img/AudioBtns/unmute.png"/></a>
+                            <a>Typing Speed
                                 <button onclick="changeSpeed('off')">Off</button>
                                 <button onclick="changeSpeed('slow')">Slow</button>
                                 <button onclick="changeSpeed('med')" >Med</button>
                                 <button onclick="changeSpeed('fast')">Fast</button>
-                            </div>
-                            <div>Clear Progress
-                                <button onclick="clearProgress()">why not</button>
-                            </div>
+                            </a>
+                            <a onclick="clearProgress()">Clear Progress</a>
                         </div>
                         <button onclick="dropMenu()" class="DropdownBtn"> </button>
                         <div id="navDropdown" class="DropdownContent">
