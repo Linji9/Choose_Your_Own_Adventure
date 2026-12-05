@@ -219,6 +219,10 @@
                     iconImg.classList.replace("muted", "unmuted")
                     //change icon to be unmuted
                     iconImg.src = "static/img/AudioBtns/unmute.png"
+
+                    for (const audio of allAudios){
+                        audio.muted = false;
+                    }
                     
                     //play only the current character's audio
                     const charName = localStorage.getItem("character");
@@ -226,9 +230,8 @@
                     const char = document.getElementById(charName);
                     
                     const charAudio = char.querySelector('audio');
-                   charAudio.muted = false;
-                   charAudio.classList.add('play')
-                   charAudio.play();
+                    charAudio.classList.add('play');
+                    charAudio.play();
                 }
             }
 
