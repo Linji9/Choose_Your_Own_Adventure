@@ -34,7 +34,7 @@
             var speed = 55;
         }
         var i = 0;
-        const txt = {{ scene_data['description'] | tojson }};
+        const txt = {{ scene_data['title'] | tojson }};
 
         function typeWriter() {
             if (i < txt.length) {
