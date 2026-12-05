@@ -26,16 +26,38 @@ def get_scene_data(char, scene):
         is_ending = True
 
     if not is_ending:
-        # get the char's story within bigger json file
-        full_char_story = story[char]
-        # only get data associated with scene 
-        active_scenario = full_char_story[scene]
-        return render_template("scene.html", char = char, scene_data = active_scenario)
+        if float(scene) >= 4:
+            # get different headings
+            heading = "TheEndingAdventure"
+            mobile_heading = "TheEndingAdventure_Mobile"
+            # get the char's story within bigger json file
+            full_char_story = story[char]
+            # only get data associated with scene 
+            active_scenario = full_char_story[scene]
+            if float(scene) == 7:
+                about_page = "alt_about.html"
+            else:
+                about_page = "about.html"
+            return render_template("scene.html", char = char, scene_data = active_scenario, heading = heading, mobile_heading = mobile_heading, about_page = about_page)
+        else: 
+            # get different headings
+            heading = "TheNeverendingAdventure"
+            mobile_heading = "TheNeverendingAdventure_Mobile"
+            # get the char's story within bigger json file
+            full_char_story = story[char]
+            # only get data associated with scene 
+            active_scenario = full_char_story[scene]
+            about_page = "about.html"
+            return render_template("scene.html", char = char, scene_data = active_scenario, heading = heading, mobile_heading = mobile_heading, about_page = about_page)
     
     else:
+        # get different headings
+        heading = "TheEndingAdventure"
+        mobile_heading = "TheEndingAdventure_Mobile"
+        about_page = "alt_about.html"
         all_endings = story["endings"]
         active_scenario = all_endings[scene]
-        return render_template("ending.html", scene_data = active_scenario)
+        return render_template("ending.html", scene_data = active_scenario, heading = heading, mobile_heading = mobile_heading, about_page = about_page)
 
 
 # OBSOLETE 
