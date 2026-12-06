@@ -25,7 +25,6 @@
                     <div class="HeaderText">
                         <button onclick="dropSettings()" class="SettingsBtn"> </button>
                         <div id="settingsDropdown" class="DropdownContent">
-                            <a onclick = "AudioControl()">Audio<img id = "audioImg" class = "unmuted" src = "static/img/AudioBtns/unmute.png"/></a>
                             <a>Typing Speed
                                 <button onclick="changeSpeed('off')">Off</button>
                                 <button onclick="changeSpeed('slow')">Slow</button>
@@ -52,6 +51,20 @@
         <script>
             function dropMenu() {
                 document.getElementById("navDropdown").classList.toggle("show");
+            }
+
+            function dropSettings() {
+                document.getElementById("settingsDropdown").classList.toggle("show");
+            }
+
+            function clearProgress() {
+                localStorage.removeItem("character");
+                localStorage.removeItem("lastScene");
+            }
+            
+            function changeSpeed(speed){
+                // speed is either "fast", "med", "slow", or "off"
+                localStorage.setItem("typeSpeed", speed);
             }
 
             // stop user from hitting the back button
