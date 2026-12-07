@@ -33,7 +33,6 @@
                                 <button onclick="changeSpeed('med')" >Med</button>
                                 <button onclick="changeSpeed('fast')">Fast</button>
                             </a>
-                            <a onclick="clearProgress()">Clear Progress</a>
                         </div>
                         <button onclick="dropMenu()" class="DropdownBtn"> </button>
                         <div id="navDropdown" class="DropdownContent">
@@ -233,11 +232,6 @@
                     charAudio.classList.add('play');
                     charAudio.play();
                 }
-            }
-
-            function clearProgress() {
-                localStorage.removeItem("character");
-                localStorage.removeItem("lastScene");
             }
             
             function changeSpeed(speed){

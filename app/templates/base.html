@@ -31,7 +31,7 @@
                                 <button onclick="changeSpeed('med')" >Med</button>
                                 <button onclick="changeSpeed('fast')">Fast</button>
                             </a>
-                            <a onclick="clearProgress()">Clear Progress</a>
+                            <a onclick="startOver()">Clear Progress and Start Over</a>
                         </div>
                         <!-- developed using w3schools https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_dropdown -->
                         <button onclick="dropMenu()" class="DropdownBtn"> </button>
@@ -56,15 +56,16 @@
             function dropSettings() {
                 document.getElementById("settingsDropdown").classList.toggle("show");
             }
-
-            function clearProgress() {
-                localStorage.removeItem("character");
-                localStorage.removeItem("lastScene");
-            }
             
             function changeSpeed(speed){
                 // speed is either "fast", "med", "slow", or "off"
                 localStorage.setItem("typeSpeed", speed);
+            }
+
+            function startOver() {
+                localStorage.removeItem("character");
+                localStorage.removeItem("lastScene");
+                window.location.href = "http://localhost:8080/choose_char.html"
             }
 
             // stop user from hitting the back button
