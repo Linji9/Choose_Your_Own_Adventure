@@ -1,0 +1,133 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" content = "width = device-width"/>
+        <title>The Neverending Adventure</title>
+        <link rel="stylesheet" href="/static/css/style.css"/>
+        <link rel="icon" type="image/x-icon" href="/static/img/favicon.png">
+    </head>
+    <body class="timeWarpBackground">
+        {% block content %}
+        <nav>
+            <div class="header_container">
+                <div class="mobile_header">
+                    <a href = "/home.html">
+                        <img src="/static/img/{{ mobile_heading }}.png"/>
+                    </a>
+                </div>
+                <div class="New_Header_Logo">
+                    <a href = "/home.html">
+                        <img src="/static/img/time_warp/header.png"/>
+                    </a>
+                </div>
+                <div class="HeaderNav">
+                    <div class="HeaderText">
+                        <button onclick="dropSettings()" class="twSettingsBtn"> </button>
+                        <div id="settingsDropdown" class="twDropdownContent">
+                            <a>Typing Speed
+                                <button onclick="changeSpeed('off')">Off</button>
+                                <button onclick="changeSpeed('slow')">Slow</button>
+                                <button onclick="changeSpeed('med')" >Med</button>
+                                <button onclick="changeSpeed('fast')">Fast</button>
+                            </a>
+                            <a onclick="clearProgress()">Clear Progress</a>
+                        </div>
+                        <!-- developed using w3schools https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_dropdown -->
+                        <button onclick="dropMenu()" class="twDropdownBtn"> </button>
+                        <div id="navDropdown" class="twDropdownContent">
+                            <a href= "/home.html">Home</a>
+                            <a href="/{{ about_page }}">About Us!</a>
+                            <a href="https://www.canva.com/design/DAHULFmVmZ4/he5CpgfcdCciXI0MS4XsAA/edit" target="_blank">Design Process!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- using same naming conventions as scene template for css -->
+    <div class = "scene">
+        <h2 class = "storyDescAndQ" id = "typed"> </h2>
+        <img class = "storyImg" src = "{{ scene_data['image'] }}"/>
+
+        <div>
+            <h2 class = "storyDescAndQ"> {{ scene_data['_comment'] }} </h2>
+        </div>
+
+        <div class = "choices">
+            <div class = "choiceButton">
+                <a class = "choiceButtonText" href = "/choose_char.html">Try Again?</a>
+            </div>
+            <div class = "choiceButton">
+                <a class = "choiceButtonText" href = "/home.html">Home</a>
+            </div>
+            <div class = "choiceButton">
+                <a class = "choiceButtonText" href = "/alt_about.html">About</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- developed from w3 schools https://www.w3schools.com/howto/howto_js_typewriter.asp -->
+    <script>
+        if (localStorage.getItem("typeSpeed") == "slow"){
+            var speed = 85;
+        } else if (localStorage.getItem("typeSpeed") == "fast"){
+            var speed = 25;
+        } else {
+            var speed = 55;
+        }
+        var i = 0;
+        const txt = {{ scene_data['title'] | tojson }};
+
+        function typeWriter() {
+            if (i < txt.length) {
+                document.getElementById("typed").innerHTML += txt.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // if typewriter is selected off, still need to fill in description
+        if (localStorage.getItem("typeSpeed") == "off"){
+            document.getElementById("typed").innerHTML = txt;
+        } else {
+            typeWriter();
+        }
+
+        // when story is finished, clear progress
+        function clearProgress() {
+            localStorage.removeItem("character");
+            localStorage.removeItem("lastScene");
+        }
+        clearProgress();
+
+    </script>
+
+        <script>
+            function dropMenu() {
+                document.getElementById("navDropdown").classList.toggle("show");
+            }
+
+            function dropSettings() {
+                document.getElementById("settingsDropdown").classList.toggle("show");
+            }
+
+            function clearProgress() {
+                localStorage.removeItem("character");
+                localStorage.removeItem("lastScene");
+            }
+            
+            function changeSpeed(speed){
+                // speed is either "fast", "med", "slow", or "off"
+                localStorage.setItem("typeSpeed", speed);
+            }
+
+            // stop user from hitting the back button
+            window.history.pushState({ page: 1 }, '', window.location.href);
+            window.addEventListener('popstate', function (event) {
+                window.location.href = '/nO_NO_no_No';
+            })
+        </script>
+        
+        {% endblock %}
+    </body>
+</html>

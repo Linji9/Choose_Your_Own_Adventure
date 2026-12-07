@@ -34,7 +34,7 @@ def get_scene_data(char, scene):
             full_char_story = story[char]
             # only get data associated with scene 
             active_scenario = full_char_story[scene]
-            if float(scene) == 7:
+            if float(scene) == 6:
                 about_page = "alt_about.html"
             else:
                 about_page = "about.html"
@@ -57,7 +57,10 @@ def get_scene_data(char, scene):
         about_page = "alt_about.html"
         all_endings = story["endings"]
         active_scenario = all_endings[scene]
-        return render_template("ending.html", scene_data = active_scenario, heading = heading, mobile_heading = mobile_heading, about_page = about_page)
+        if active_scenario is all_endings["time_warp"]:
+            return render_template("time_warp.html", scene_data = active_scenario, heading = heading, mobile_heading = mobile_heading, about_page = about_page)
+        else:
+            return render_template("ending.html", scene_data = active_scenario, heading = heading, mobile_heading = mobile_heading, about_page = about_page)
 
 
 # OBSOLETE 

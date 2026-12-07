@@ -739,7 +739,7 @@ div.charImg.reveal.color {
     filter: brightness(130%)
 }
 
-/* MARK:MobileCHoice */
+/* MARK:MobileChoice */
 @media screen and (max-width: 900px) {
     .choices {
         flex-direction: column;
@@ -782,4 +782,80 @@ div.charImg.reveal.color {
     color: black;
     display: none;
     transform: translate(400px, -100px);
+}
+
+/* MARK: Time Warp */
+.timeWarpBackground {
+    background-image: url(../img/time_warp/time_warp_background.jpg), url(../img/mobileBackground.jpeg);
+    background-repeat: no-repeat, repeat-y;
+    background-position: center top, center top;
+    background-size: cover, 100% auto;
+    background-attachment: scroll;
+    height: 115vh;
+    width: 100%;
+}
+.twSettingsBtn {
+  padding: 16px;
+  border: none;
+  background-color:transparent;
+  font-family: "Garamond", serif;
+  font-size: 1.5rem;
+  color:black;
+  background-image: url(../img/time_warp/settings.png);
+  background-position: center top;
+  background-size: cover;
+  width: 90px;
+  height: 90px;
+  margin-right: 20px;
+  display: flex;
+}
+
+.twSettingsBtn:hover, .twSettingsBtn:focus-visible {
+  width: 75px;
+  height: 75px;
+}
+
+#twsettingsDropdown img{
+    width: auto;
+    height: 25px;
+    align-self: center;
+}
+
+.twDropdownContent {
+  display: none;
+  position: absolute;
+  background-color:rgb(244, 221, 221);
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+  margin: 230px 75px 0px 0px;
+  border: 3px solid rgb(95, 42, 42);
+}
+
+.twDropdownContent a {
+  padding: 12px 16px;
+  font-size: 20px;
+  text-decoration: none;
+  display: block;
+}
+.twDropdownContent a:hover {background-color: rgb(246, 179, 179);}
+.show {display: block;}
+
+.twDropdownBtn {
+  padding: 16px;
+  border: none;
+  background-color:transparent;
+  font-family: "Garamond", serif;
+  font-size: 1.5rem;
+  color:black;
+  background-image: url(../img/time_warp/menu.png);
+  background-position: center top;
+  background-size: cover;
+  width: 90px;
+  height: 90px;
+}
+
+.twDropdownBtn:hover, .twDropdownBtn:focus-visible {
+  width: 75px;
+  height: 75px;
 }
