@@ -784,6 +784,19 @@ div.charImg.reveal.color {
     transform: translate(400px, -100px);
 }
 
+@media screen and (max-width: 700px) {
+    .imageBack {
+        width: 250px;
+        height: auto;
+    }
+    #realLink {
+        text-decoration: none;
+        color: black;
+        display: none;
+        transform: translate(60px, -425px);
+    }
+}
+
 /* MARK: Time Warp */
 .timeWarpBackground {
     background-image: url(../img/time_warp/time_warp_background.jpg), url(../img/mobileBackground.jpeg);
