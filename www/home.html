@@ -35,6 +35,7 @@
                     // if only one saved, delete both
                     localStorage.removeItem("character");
                     localStorage.removeItem("lastScene");
+                    localStorage.setItem("typeSpeed", "med");
                     window.location.href = "choose_char.html"
                 }
             }
@@ -48,6 +49,7 @@
             function clearProgress(){
                 localStorage.removeItem("character");
                 localStorage.removeItem("lastScene");
+                localStorage.setItem("typeSpeed", "med");
                 window.location.href = "choose_char.html"
             }
         </script>

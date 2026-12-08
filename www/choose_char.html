@@ -8,7 +8,7 @@
 
     </head>
 
-    <body class="everyPageBackground">
+    <body class="everyPageBackground" onload = "styleSpeedButton()">
         <nav>
             <div class="header_container">
                 <div class="mobile_header">
@@ -29,10 +29,11 @@
                             <a onclick = "AudioControl()">Audio<img id = "audioImg" class = "unmuted" src = "static/img/AudioBtns/unmute.png"/></a>
                             <ul class = "dropdownDivider"></ul>
                             <a>Typing Speed
-                                <button onclick="changeSpeed('off')">Off</button>
-                                <button onclick="changeSpeed('slow')">Slow</button>
-                                <button onclick="changeSpeed('med')" >Med</button>
-                                <button onclick="changeSpeed('fast')">Fast</button>
+                                <button class = "speedButton" id="off" onclick="changeSpeed('off')">Off</button>
+                                <button class = "speedButton" id="slow" onclick="changeSpeed('slow')">Slow</button>
+                                <button class = "speedButton" id="med" onclick="changeSpeed('med')" >Med</button>
+                                <button class = "speedButton" id="fast" onclick="changeSpeed('fast')">Fast</button>
+                                <p> Speed settings will not update until page is reloaded.</p>
                             </a>
                         </div>
                         <button onclick="dropMenu()" class="DropdownBtn"> </button>
@@ -237,6 +238,18 @@
             function changeSpeed(speed){
                 // speed is either "fast", "med", "slow", or "off"
                 localStorage.setItem("typeSpeed", speed);
+                styleSpeedButton();
+            }
+
+            function styleSpeedButton(){
+                const speed = localStorage.getItem("typeSpeed");
+                const buts = document.querySelectorAll(".speedButton");
+                //looping through them to make sure they don't have the selected class
+                for (const but of buts) {
+                    but.className = "speedButton";
+                }
+                const currentBut = document.getElementById(speed);
+                currentBut.classList.add('selected');
             }
 
         </script>

@@ -7,7 +7,7 @@
         <link rel="icon" type="image/x-icon" href="/static/img/favicon.png">
     </head>
     {% block body_tag %}
-    <body class="everyPageBackground">
+    <body class="everyPageBackground" onload = "styleSpeedButton()">
     {% endblock %}
         <nav>
             <div class="header_container">
@@ -64,17 +64,18 @@
             function changeSpeed(speed){
                 // speed is either "fast", "med", "slow", or "off"
                 localStorage.setItem("typeSpeed", speed);
+                styleSpeedButton();
+            }
 
-                // update styling of the button
+            function styleSpeedButton(){
+                const speed = localStorage.getItem("typeSpeed");
                 const buts = document.querySelectorAll(".speedButton");
-
-                //looping through them to make sure they don't have the reveal class
+                //looping through them to make sure they don't have the selected class
                 for (const but of buts) {
-                    buts.className = "charImg";
+                    but.className = "speedButton";
                 }
-
                 const currentBut = document.getElementById(speed);
-                img.classList.add('selected');
+                currentBut.classList.add('selected');
             }
 
             function startOver() {
