@@ -26,10 +26,11 @@
                         <button onclick="dropSettings()" class="SettingsBtn"> </button>
                         <div id="settingsDropdown" class="DropdownContent">
                             <a>Typing Speed
-                                <button onclick="changeSpeed('off')">Off</button>
-                                <button onclick="changeSpeed('slow')">Slow</button>
-                                <button onclick="changeSpeed('med')" >Med</button>
-                                <button onclick="changeSpeed('fast')">Fast</button>
+                                <button class = "speedButton" id="off" onclick="changeSpeed('off')">Off</button>
+                                <button class = "speedButton" id="slow" onclick="changeSpeed('slow')">Slow</button>
+                                <button class = "speedButton" id="med" onclick="changeSpeed('med')" >Med</button>
+                                <button class = "speedButton" id="fast" onclick="changeSpeed('fast')">Fast</button>
+                                <p> Speed settings will not update until page is reloaded.</p>
                             </a>
                             <a onclick="startOver()">Clear Progress and Start Over</a>
                         </div>
@@ -60,6 +61,17 @@
             function changeSpeed(speed){
                 // speed is either "fast", "med", "slow", or "off"
                 localStorage.setItem("typeSpeed", speed);
+
+                // update styling of the button
+                const buts = document.querySelectorAll(".speedButton");
+
+                //looping through them to make sure they don't have the reveal class
+                for (const but of buts) {
+                    buts.className = "charImg";
+                }
+
+                const currentBut = document.getElementById(speed);
+                img.classList.add('selected');
             }
 
             function startOver() {
