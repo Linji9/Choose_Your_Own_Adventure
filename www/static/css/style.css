@@ -133,6 +133,7 @@ p {
     width: auto;
     height: 25px;
     align-self: center;
+    transform: translate(0px, 5px);
 }
 
 .DropdownContent {
@@ -164,6 +165,11 @@ p {
 
 .selected {
   font-weight: bold;
+}
+
+.dropdownDivider {
+  border-top: 3px solid black;
+  margin: 0;
 }
 
 /* MARK:MobileHeader */
