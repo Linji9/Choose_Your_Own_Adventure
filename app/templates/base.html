@@ -23,7 +23,7 @@
                 </div>
                 <div class="HeaderNav">
                     <div class="HeaderText">
-                        <button onclick="dropSettings()" class="SettingsBtn"> </button>
+                        <button onclick="closeOther('navDropdown'); dropSettings()" class="SettingsBtn"> </button>
                         <div id="settingsDropdown" class="DropdownContent">
                             <a>Typing Speed
                                 <button class = "speedButton" id="off" onclick="changeSpeed('off')">Off</button>
@@ -36,7 +36,7 @@
                             <a onclick="startOver()">Clear Progress and Start Over</a>
                         </div>
                         <!-- developed using w3schools https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_js_dropdown -->
-                        <button onclick="dropMenu()" class="DropdownBtn"> </button>
+                        <button onclick="closeOther('settingsDropdown'); dropMenu()" class="DropdownBtn"> </button>
                         <div id="navDropdown" class="DropdownContent">
                             <a href= "/home.html">Home</a>
                             <ul class = "dropdownDivider"></ul>
@@ -59,6 +59,11 @@
 
             function dropSettings() {
                 document.getElementById("settingsDropdown").classList.toggle("show");
+            }
+            
+            function closeOther(id) {
+                const otherDropDown = document.getElementById(id);
+                otherDropDown.classList.remove("show");
             }
             
             function changeSpeed(speed){
