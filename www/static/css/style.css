@@ -17,7 +17,8 @@ h1 {
     font-weight: bold;
     font-size: 3rem;
     text-align: center;
-    margin: 50px;
+    margin: 40px;
+    margin-top: 80px;
     color:black;
 }
 
@@ -107,6 +108,7 @@ p {
   height: 75px;
 }
 
+
 /* MARK: Settings */
 .SettingsBtn {
   padding: 16px;
@@ -166,7 +168,7 @@ p {
 
 .selected {
   font-weight: bold;
-  background-color:rgb(244, 221, 221);
+  background-color:rgb(247, 173, 173);
 }
 
 .dropdownDivider {
@@ -471,6 +473,7 @@ ul.noCastle {
     font-family: "Garamond", serif;
     list-style-type: none;
     margin: 40px;
+    margin-top: 80px;
     padding: 0px;
     font-size: 20px;
     /* try to make text/margin/padding percentage*/
@@ -529,14 +532,17 @@ li.char {
     ul.noCastle {
         display : flex;
         flex-wrap: wrap;
-        justify-content: space-between;
+        justify-content: center;
+        align-items: center;
         list-style: none;
-        gap: 10px;
+        margin: 5px;
     }
 
     ul.noCastle li {
-        width: 48%;
+        width: 70%;
     }
+
+
 
     .depart_but img {
         display: flex;
@@ -689,6 +695,7 @@ div.charImg.reveal.color {
     justify-content: center;
     padding: 50px;
     text-align: center;
+    margin-top: 80px;
 }
 
 .storyImg {
